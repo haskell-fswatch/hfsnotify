@@ -3,6 +3,10 @@ resolver: lts-23.9
 packages:
 - '.'
 
+flags:
+  fsnotify:
+    example: true
+
 nix:
   pure: false
   packages:
