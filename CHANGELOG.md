@@ -9,6 +9,7 @@ Version 0.5.0.0
 * New `confIgnoreSelf` option to ignore events caused by the current process, on macOS (#136, closes #48)
 * Windows: don't crash on unknown or malformed change notifications; a buffer that can't be parsed is reported as a `Rescan` (closes #113)
 * Windows: open watched directories with `FILE_SHARE_DELETE`, so they can still be renamed or removed while watched
+* The example program is behind the new `example` flag, which is off by default. This prevents dragging in extra dependencies that the library doesn't use
 
 Version 0.4.4.0
 ----------

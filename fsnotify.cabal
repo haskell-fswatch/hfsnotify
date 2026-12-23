@@ -1,6 +1,6 @@
 cabal-version: 1.12
 
--- This file has been generated from package.yaml by hpack version 0.39.1.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
@@ -19,6 +19,11 @@ extra-source-files:
     README.md
     CHANGELOG.md
     test/Main.hs
+
+flag example
+  description: Build the example program.
+  manual: True
+  default: False
 
 library
   exposed-modules:
@@ -106,6 +111,8 @@ executable example
   default-language: Haskell2010
   if os(linux) || os(windows) || os(darwin) || os(freebsd)
     cpp-options: -DHAVE_NATIVE_WATCHER
+  if !flag(example)
+    buildable: False
   if !arch(wasm32)
     ghc-options: -threaded
 

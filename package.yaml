@@ -14,6 +14,12 @@ extra-source-files:
 - CHANGELOG.md
 - test/Main.hs
 
+flags:
+  example:
+    description: Build the example program.
+    default: false
+    manual: true
+
 when:
 - condition: os(linux) || os(windows) || os(darwin) || os(freebsd)
   cpp-options: -DHAVE_NATIVE_WATCHER
@@ -91,6 +97,8 @@ executables:
     ghc-options:
     - -Wall
     when:
+    - condition: '!flag(example)'
+      buildable: false
     - condition: '!arch(wasm32)'
       ghc-options:
       - -threaded
